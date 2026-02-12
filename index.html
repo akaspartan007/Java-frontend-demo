@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Item API Tester</title>
+</head>
+<body>
+
+<h2>Add Item</h2>
+<input id="id" placeholder="ID">
+<input id="name" placeholder="Name">
+<input id="desc" placeholder="Description">
+<button onclick="addItem()">Add</button>
+
+<h2>Get Item</h2>
+<input id="getId" placeholder="Enter ID">
+<button onclick="getItem()">Get</button>
+
+<pre id="result"></pre>
+
+<script>
+const baseUrl = "https://java-backend-task-production.up.railway.app";
+
+function addItem() {
+  fetch(baseUrl + "/items", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      id: document.getElementById("id").value,
+      name: document.getElementById("name").value,
+      description: document.getElementById("desc").value
+    })
+  })
+  .then(res => res.json())
+  .then(data => document.getElementById("result").innerText = JSON.stringify(data, null, 2));
+}
+
+function getItem() {
+  const id = document.getElementById("getId").value;
+  fetch(baseUrl + "/items/" + id)
+    .then(res => res.text())
+    .then(data => document.getElementById("result").innerText = data);
+}
+</script>
+
+</body>
+</html>
